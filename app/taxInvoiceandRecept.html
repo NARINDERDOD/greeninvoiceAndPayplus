@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>תוצאה מה-API של יצירת חשבונית</title>
+
+    <!-- Zoho SDK -->
+    <script src="https://live.zwidgets.com/js-sdk/1.1/ZohoEmbededAppSDK.min.js"></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="cssforReceipt.css">
+</head>
+<body>
+    <!-- Image -->
+    <img src="logo.png" alt="Logo" class="top-right-image">
+
+    <!-- Receipt Section -->
+    <div class="receipt-section">
+
+        <p>איך שילמו לך? אם שילמו לך בכמה צורות תשלום, אפשר לבחור כמה סוגי תקבולים.</p>
+
+         <!-- Summary of selected records -->
+    <div class="invoice-summary" id="invoiceSummary"></div>
+
+        <table class="receipt-table">
+            <thead>
+                <tr>
+                    <th>* סוג תשלום</th>
+                    <th>* תאריך</th>
+                    <th>* סכום</th>
+                    <th>* מטבע</th>
+                    <th>פרטים נוספים</th>
+                    <th>סניף (לקוח)</th> <!-- ✅ New field -->
+
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody id="receiptSubformBody"></tbody>
+        </table>
+
+        <button id="addReceipt" class="add-receipt-btn" onclick="addReceiptRow({ manual: true })">➕ הוסף סוג תשלום</button>
+    </div>
+
+   
+
+    <!-- Final Total Paid Summary (KEEP THIS ONE) -->
+    <div class="payment-summary">
+        <input class="amount-input" id="grandTotalAmount" value="₪ 0.00" readonly />
+        <span class="label">סה"כ שולם</span>
+    </div>
+
+<!-- Button Group -->
+<div style="display: flex; gap: 10px; justify-content: center; margin-top: 20px;">
+    <button id="createReceiptBtn" class="create-receipt-btn" onclick="createReceipt()">ליצור קליטה</button>
+        <button id="payWithPayPlusBtn" class="payplus-btn" >💳 שלם עם PayPlus</button>
+
+</div>
+
+
+    <!-- PDF & View Record Buttons -->
+    <div id="pdfDownloadContainer"></div>
+
+    <!-- Output (debug/log) -->
+    <pre id="invoiceOutput">טעינת נתוני חשבונית...</pre>
+
+
+    <!-- Widget Section (initially hidden) -->
+<div class="widget-container" style="display: none; margin-right: 20;"  id="paymentMethodWidget">
+  <h2>Select the payment Method</h2>
+  <button class="payment-button" id="cardReaderBtn">*Pay via Card Reader</button>
+  <button class="payment-button" id="creditCardFormBtn">*Pay via Credit Card Form</button>
+</div>
+
+
+<button id="cancelProcessBtn" class="cancel-btn" style="display:none;">Cancel Process</button>
+
+
+    <!-- JavaScript -->
+    <script src="taxinvoiceAndRecept.js"></script>
+    <script src="credit_card_form.js"></script>
+        <script src="evm.js"></script>
+
+
+</body>
+</html>

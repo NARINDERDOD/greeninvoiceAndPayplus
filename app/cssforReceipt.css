@@ -1,0 +1,317 @@
+/*==========================
+  Base Styles
+==========================*/
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  direction: rtl;
+  background: #f5f7fa;
+  padding: 20px;
+  margin: 0;
+  display: block;
+}
+
+/*==========================
+  Logo Positioning
+==========================*/
+.top-right-image {
+  position: absolute;
+  top: -5px;
+  left: 20px;
+  width: 60px;
+  height: auto;
+  box-shadow: 0 4px 5px rgba(0, 0, 0, 0.2);
+  border-radius: 8%;
+}
+
+/*==========================
+  Invoice Output Box
+==========================*/
+pre {
+  background-color: rgb(186, 220, 216);
+  padding: 15px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin-top: 2%;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  max-width: 100%;
+  overflow-x: auto;
+  box-shadow: 0 4px 5px rgba(0, 0, 0, 0.2);
+}
+
+/*==========================
+  Table Styling
+==========================*/
+.receipt-table {
+  width: 100%;
+  table-layout: fixed;
+}
+
+.receipt-table th,
+.receipt-table td {
+  text-align: right;
+  padding: 8px;
+  font-size: 14px;
+}
+
+.receipt-table th {
+  color: #023c40;
+  font-weight: 600;
+  border-bottom: 1px solid #e1e1e1;
+}
+
+.receipt-table input,
+.receipt-table select {
+  padding: 8px 10px;
+  border: 1px solid #cfd9de;
+  border-radius: 6px;
+  font-size: 13px;
+  width: 100%;
+  max-width: 180px;
+  box-sizing: border-box;
+  background: #fff;
+}
+
+.receipt-table button {
+  background: transparent;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  color: crimson;
+}
+
+/*==========================
+  Add Receipt Button
+==========================*/
+.add-receipt-btn {
+  background-color: white;
+  border: 2px solid #00b27f;
+  padding: 10px 20px;
+  border-radius: 999px;
+  color: #00b27f;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 16px;
+}
+
+.add-receipt-btn:hover {
+  background-color: #00b27f;
+  color: white;
+}
+
+/*==========================
+  Total Paid Section
+==========================*/
+.payment-summary {
+  background-color: #f1f4f6;
+  padding: 15px 20px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 300px;
+  font-weight: 600;
+  color: #062c32;
+  font-size: 16px;
+  margin-top: 20px;
+  box-shadow: 0 4px 5px rgba(0, 0, 0, 0.1);
+}
+
+.amount-input {
+  font-weight: bold;
+  font-size: 16px;
+  color: #062c32;
+  border: 1px solid #ccc;
+  background-color: #fff;
+  border-radius: 6px;
+  padding: 6px 10px;
+  outline: none;
+  width: 120px;
+}
+
+/*==========================
+  Action Buttons
+==========================*/
+.create-receipt-btn,
+.payplus-btn {
+  margin-top: 20px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 5px rgba(0, 0, 0, 0.1);
+}
+
+.create-receipt-btn {
+  background-color: #00b27f;
+  color: white;
+}
+
+.create-receipt-btn:hover {
+  transform: translateY(3px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.create-receipt-btn:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+  opacity: 0.8;
+  transform: none;
+  box-shadow: none;
+}
+
+.payplus-btn {
+  background-color: #00b27f;
+  color: white;
+}
+
+
+.payplus-btn:hover {
+  transform: translateY(3px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/*==========================
+  Widget Container
+==========================*/
+/* Always center the widget horizontally */
+.widget-container {
+  display: block;
+  position: relative; /* remove fixed/absolute if present */
+  width: 430px;
+  margin: 40px auto;  /* 40px top/bottom, auto left/right */
+  border: 2px solid #f4f7ff;
+  border-radius: 20px;
+  padding: 40px;
+  background: #fff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.widget-container h2 {
+  font-weight: bold;
+  margin-bottom: 30px;
+  font-size: 18px;
+    text-align: center;
+  color: #333;
+}
+
+/* Payment Options in Widget */
+.payment-button {
+  display: block;
+  width: 100%;
+  padding: 12px 0;
+  margin: 15px 0;
+  border: 2px solid rgb(186, 220, 216);
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: bold;
+  background: #fff;
+  color: #00b27f;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.payment-button:hover {
+  background: #00b27f;
+  color: #fff;
+}
+
+/*==========================
+  Cancel & Close Buttons
+==========================*/
+.cancel-btn,
+.close-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 10px 20px;
+  background-color: #f44336;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+}
+
+.cancel-btn:hover {
+  background-color: #d32f2f;
+}
+
+.close-btn:hover {
+  background-color: #360b0b;
+}
+
+/*==========================
+  PDF / Record Download
+==========================*/
+#pdfDownloadContainer a {
+  display: inline-block;
+  padding: 10px 16px;
+  margin-top: 10px;
+  background-color: #00b27f;
+  color: white;
+  border-radius: 8px;
+  font-weight: bold;
+  text-decoration: none;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+#pdfDownloadContainer a:hover {
+  background-color: #01986f;
+}
+
+/*==========================
+  Invoice Summary Box
+==========================*/
+.invoice-summary {
+  background-color: #f5f7fa;
+  border: 1px solid #dce3e8;
+  border-radius: 10px;
+  padding: 15px 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  font-size: 14px;
+  color: #2d3a45;
+  max-width: 500px;
+  margin-top: 15px;
+  line-height: 1.6;
+}
+
+.invoice-summary strong {
+  color: #000;
+  margin-right: 6px;
+}
+
+/*==========================
+  Zoho Dots Loader
+==========================*/
+.zoho-dots-loader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.zoho-dots-loader .dot {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  opacity: 0.3;
+  animation: blink 1.4s infinite ease-in-out both;
+}
+
+.zoho-dots-loader .red    { background-color: #E62E00; animation-delay: 0s; }
+.zoho-dots-loader .green  { background-color: #009900; animation-delay: 0.2s; }
+.zoho-dots-loader .blue   { background-color: #0066CC; animation-delay: 0.4s; }
+.zoho-dots-loader .orange { background-color: #FFD200; animation-delay: 0.6s; }
+
+@keyframes blink {
+  0%, 100% { opacity: 0.3; }
+  50%      { opacity: 1; }
+}
